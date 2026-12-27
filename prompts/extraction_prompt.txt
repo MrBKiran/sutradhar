@@ -1,0 +1,6 @@
+The context is the OCR text of ONE Uttar Pradesh government tender notice. It is in Hindi and/or English and often repeats the same table in both languages. Extract every distinct work it invites bids for. List each work once, even if it appears in both languages.
+
+Return only valid JSON, with no commentary and no markdown fences, in exactly this shape:
+{"notice_no": string|null, "notice_date": "YYYY-MM-DD"|null, "department": string|null, "office": string|null, "district": string|null, "bid_deadline": "YYYY-MM-DD"|null, "works": [{"serial": number|null, "name_original": string, "name_english": string, "work_types": array of "road"|"drain"|"sewer"|"water_pipeline"|"electrical"|"building"|"other", "road_name": string|null, "from_landmark": string|null, "to_landmark": string|null, "ward": string|null, "locality": string|null, "map_query": string|null, "estimated_cost_lakh": number|null, "duration_months": number|null}]}
+
+Rules: copy names, landmarks and numbers exactly as written (keep Hindi in Devanagari in name_original, from_landmark, to_landmark). map_query is a short English place string for a map search, such as "Rishi Nagar, Alambagh, Lucknow". Use null when a value is not in the text. Never invent a work, place or number.

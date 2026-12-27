@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>SUTRADHAR: road and pipe conflicts</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>SUTRADHAR</h1>
+      <p>Roads likely to be dug up again for a sewer or water line. <span id="city"></span></p>
+    </div>
+    <dl id="counts"></dl>
+  </header>
+  <p id="note" class="note"></p>
+  <main>
+    <section class="list" aria-label="Possible conflicts">
+      <div class="toolbar">
+        <label>Show
+          <select id="filter">
+            <option value="top">High and medium</option>
+            <option value="all">All matches</option>
+            <option value="high">High only</option>
+          </select>
+        </label>
+        <button id="export" type="button">Export verdicts</button>
+      </div>
+      <ol id="conflicts"></ol>
+    </section>
+    <section class="map" aria-label="Map">
+      <div id="map"></div>
+      <p class="caption">Points are approximate: the nearest OpenStreetMap feature named after the locality. Conflicts with no such feature are listed but not mapped.</p>
+    </section>
+    <section class="evidence" aria-live="polite" aria-label="Evidence" id="evidence"></section>
+  </main>
+  <script src="vendor/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

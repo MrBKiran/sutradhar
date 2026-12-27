@@ -1,0 +1,66 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from sutradhar import build
+from sutradhar.model import make_work
+
+ROAD = "CC road 117/L/220 to 117/L/225 Naveen Nagar ward 30"
+SEWER = "Kakadev mein sewer line 117 slash L slash 352 se 117 slash L slash 110 ward 30"
+
+
+def works():
+    return [make_work(tender_id="r", title=ROAD, city="Kanpur", url="https://e.invalid/r",
+                      bid_close="2026-10-21"),
+            make_work(tender_id="s", title=SEWER, city="Kanpur", url="javascript:alert(1)",
+                      bid_close="2026-11-03")]
+
+
+class Details(unittest.TestCase):
+    def test_checked_publish_dates_and_status_are_added_to_the_works(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder, "d.csv")
+            path.write_text("tender_id,published,status\nr,2026-10-12,aoc\n", encoding="utf-8")
+            road = build.apply_details(works(), path)[0]
+        self.assertEqual((str(road.published), road.status), ("2026-10-12", "aoc"))
+
+
+class Data(unittest.TestCase):
+    def data(self, point=None):
+        class Places:
+            def lookup(self, query):
+                return point if query == "Kakadeo, Kanpur" else None
+        return build.data(works(), Places())
+
+    def test_counts_what_was_read_and_found(self):
+        self.assertEqual(self.data()["counts"], {"works": 2, "roads": 1, "lines": 1,
+                                                 "conflicts": 1, "placed": 0})
+
+    def test_a_conflict_carries_both_notices(self):
+        found = self.data()["conflicts"][0]
+        self.assertEqual((found["priority"], found["ward"], found["locality"]),
+                         ("high", 30, "Naveen Nagar"))
+        self.assertEqual((found["road"]["bid_close"], found["lines"][0]["bid_close"]),
+                         ("2026-10-21", "2026-11-03"))
+
+    def test_only_web_links_are_passed_to_the_page(self):
+        found = self.data()["conflicts"][0]
+        self.assertEqual((found["road"]["url"], found["lines"][0]["url"]), ("https://e.invalid/r", ""))
+
+    def test_the_first_locality_with_a_point_places_the_conflict(self):
+        found = self.data({"lat": 26.47, "lon": 80.29, "matched": "Kakadeo Station"})
+        self.assertEqual(found["conflicts"][0]["point"]["matched"], "Kakadeo Station")
+        self.assertEqual(found["counts"]["placed"], 1)
+
+    def test_the_page_data_file_is_a_script_holding_the_json(self):
+        with tempfile.TemporaryDirectory() as folder:
+            build.write_js(self.data(), Path(folder, "data.js"))
+            text = Path(folder, "data.js").read_text(encoding="utf-8")
+        self.assertTrue(text.startswith("window.SUTRADHAR = "))
+        self.assertEqual(json.loads(text[len("window.SUTRADHAR = "):].rstrip().rstrip(";"))
+                         ["counts"]["conflicts"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
