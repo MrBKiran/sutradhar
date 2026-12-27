@@ -57,8 +57,8 @@ If one notice does not state a ward, only the same address counts. Works more th
 apart are ignored.
 
 Order comes from publish dates where both are known, otherwise closing dates. **High**: road first
-on the same address or numbers. **Medium**: line first on the same address or numbers, or road
-first at the same named place. **Low**: the rest.
+on the same address or numbers. **Medium**: any other order on the same address or numbers, or
+road first at the same named place. **Low**: the rest.
 
 ## Limits
 
