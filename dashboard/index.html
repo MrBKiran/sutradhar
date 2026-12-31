@@ -20,13 +20,11 @@
   <main>
     <section class="list" aria-label="Possible conflicts">
       <div class="toolbar">
-        <label>Show
-          <select id="filter">
-            <option value="top">High and medium</option>
-            <option value="all">All matches</option>
-            <option value="high">High only</option>
-          </select>
-        </label>
+        <select id="filter" aria-label="Priorities to show">
+          <option value="top">High and medium</option>
+          <option value="all">All matches</option>
+          <option value="high">High only</option>
+        </select>
         <button id="export" type="button">Export verdicts</button>
       </div>
       <ol id="conflicts"></ol>

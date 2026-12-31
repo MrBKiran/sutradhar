@@ -35,11 +35,21 @@
     notice.published ? "Published " + notice.published : null,
     notice.bid_close ? "bids close " + notice.bid_close : "closing date not listed",
     notice.status === "aoc" ? "contract awarded" : null,
-  ].filter(Boolean).join(" · ");
+  ].filter(Boolean).join(", ");
 
-  function noticeCard(notice, hit) {
-    return el("div", { class: "notice" },
-      el("div", null, ...highlight(notice.title, hit.shared, hit.level)),
+  const KIND = { road: "Road work", sewer: "Sewer line", water: "Water line" };
+  const day = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const gapText = (days) => days === null ? "order unknown" : days === 0 ? "same day as the road"
+    : Math.abs(days) + (Math.abs(days) === 1 ? " day " : " days ") + (days > 0 ? "after" : "before") + " the road";
+
+  // Same rule as match.py: publish dates when both notices have one, otherwise closing dates.
+  function noticeCard(notice, hit, road, line, gap) {
+    const date = (road.published && line.published ? notice.published : notice.bid_close) || notice.published || notice.bid_close;
+    return el("li", { class: "notice " + notice.kind },
+      el("p", { class: "date" }, date ? day(date) : "Date not listed",
+        date ? el("span", null, date === notice.published ? " published" : " bids close") : null),
+      el("p", { class: "kind" }, KIND[notice.kind] + (gap ? ", " + gap : "")),
+      el("p", { class: "title" }, ...highlight(notice.title, hit.shared, hit.level)),
       el("span", { class: "small" }, when(notice)),
       notice.url ? el("a", { href: notice.url, target: "_blank", rel: "noopener noreferrer" }, "Source notice") : null);
   }
@@ -59,15 +69,17 @@
       return;
     }
     const best = conflict.lines[0];
+    const road = conflict.road;
+    // The road sits at day 0; line works with no date go last.
+    const notices = [{ at: 0, card: noticeCard(road, best, road, best) }]
+      .concat(conflict.lines.map((line) => ({ at: line.gap_days ?? Infinity, card: noticeCard(line, line, road, line, gapText(line.gap_days)) })))
+      .sort((a, b) => a.at - b.at);
     panel.append(
       el("h2", null, "Ward " + (conflict.ward || "not stated") + (conflict.locality ? ", " + conflict.locality : "")),
       el("span", { class: "tag " + conflict.priority }, conflict.priority + " priority"),
       el("p", null, "Match: " + conflict.level + " (" + conflict.shared.join(", ") + "). " + ORDER_TEXT[conflict.order]),
       el("p", { class: "small" }, conflict.point ? "Mapped near: " + conflict.point.matched : "Not mapped."),
-      el("h3", null, "Road work"),
-      noticeCard(conflict.road, best),
-      el("h3", null, "Sewer and water-line works (" + conflict.lines.length + ")"),
-      ...conflict.lines.map((line) => noticeCard(line, line)));
+      el("ol", { class: "timeline", "aria-label": "Notices in date order" }, ...notices.map((n) => n.card)));
     const buttons = ["Real clash", "Not a clash"].map((label) => {
       const button = el("button", { type: "button", "aria-pressed": String(verdicts[conflict.id] === label) }, label);
       button.addEventListener("click", () => {
@@ -88,12 +100,18 @@
 
   function showList() {
     byId("conflicts").replaceChildren(...visible().map((c) => {
-      const button = el("button", { type: "button", "aria-current": String(c === selected) },
+      const button = el("button", { type: "button", class: c.priority, "aria-current": String(c === selected) },
+        el("strong", null, "Ward " + (c.ward || "?") + (c.locality ? ", " + c.locality : "")),
         el("span", { class: "tag " + c.priority }, c.priority),
-        el("strong", null, " Ward " + (c.ward || "?") + (c.locality ? ", " + c.locality : "")),
-        el("span", { class: "small" }, c.level + " · " + c.order + (c.point ? "" : " · not mapped")),
+        el("span", { class: "small" }, c.level + ", " + (c.order === "unknown" ? "order unknown" : c.order) + (c.point ? "" : ", not mapped")),
         verdicts[c.id] ? el("span", { class: "small" }, "Marked: " + verdicts[c.id]) : null);
-      button.addEventListener("click", () => select(c));
+      button.addEventListener("click", () => {
+        select(c);
+        // select() rebuilds the list, so put keyboard focus back on the chosen row.
+        byId("conflicts").querySelector('[aria-current="true"]').focus({ preventScroll: true });
+        // On narrow screens the evidence sits below the list.
+        if (matchMedia("(max-width: 1000px)").matches) byId("evidence").scrollIntoView();
+      });
       return el("li", null, button);
     }));
   }
@@ -102,7 +120,7 @@
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19, attribution: "&copy; OpenStreetMap contributors",
   }).addTo(map);
-  const COLOURS = { high: "#c2410c", medium: "#a16207", low: "#64748b" };
+  const COLOURS = { high: "#c4261d", medium: "#f5b301", low: "#52606d" };
   const markers = L.layerGroup().addTo(map);
 
   function showMarkers() {
@@ -118,7 +136,8 @@
       const chosen = group.includes(selected);
       const top = chosen ? selected : group[0];
       const marker = L.circleMarker([top.point.lat, top.point.lon], {
-        radius: chosen ? 14 : 10, color: COLOURS[top.priority], weight: chosen ? 4 : 2, fillOpacity: 0.45,
+        radius: chosen ? 15 : 10, color: chosen ? "#202b36" : "#fff", weight: chosen ? 4 : 2,
+        fillColor: COLOURS[top.priority], fillOpacity: 0.95,
       });
       marker.bindTooltip(document.createTextNode(top.point.matched + ": " + group.length + (group.length > 1 ? " conflicts" : " conflict")));
       // Several works can share one approximate point: each click moves to the next.
@@ -128,6 +147,7 @@
   }
 
   function select(conflict) {
+    if (conflict !== selected) byId("evidence").scrollTop = 0;
     selected = conflict;
     showList();
     showMarkers();
