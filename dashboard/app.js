@@ -221,6 +221,7 @@
       if (!spots.has(key)) spots.set(key, []);
       spots.get(key).push(c);
     }
+    let front = null;
     for (const group of spots.values()) {
       const chosen = group.includes(selected);
       const top = chosen ? selected : group[0];
@@ -240,7 +241,9 @@
       // Several works can share one approximate point: each click moves to the next.
       marker.on("click", () => select(group[(group.indexOf(selected) + 1) % group.length]));
       marker.addTo(markers);
+      if (chosen) front = marker;
     }
+    if (front) front.bringToFront();
     const note = byId("map-note");
     note.hidden = !selected || Boolean(selected.point);
     note.textContent = note.hidden ? "" : wardName(selected) + " is not on the map: neither the city's ward map nor OpenStreetMap shows this locality. The Timeline view shows every match.";
