@@ -4,7 +4,6 @@ name: Publish dashboard
 on:
   push:
     branches: [main]
-  public:
   workflow_dispatch:
 
 permissions:
