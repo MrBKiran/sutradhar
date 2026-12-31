@@ -48,7 +48,17 @@ def _notice(work):
             "status": work.status, "houses": match.house_ranges(work.houses)}
 
 
-def _point(conflict, places):
+def _ward(conflict):
+    return next((w for w in [conflict.road.ward] + [h.pipe.ward for h in conflict.hits] if w), None)
+
+
+def _point(conflict, places, ward_map):
+    """The place the road notice names, or else the line notice: from the city's ward map first,
+    then from OpenStreetMap."""
+    for title in (conflict.road.title, conflict.hits[0].pipe.title) if ward_map else ():
+        point = ward_map.lookup(_ward(conflict), title)
+        if point:
+            return point
     for query in geocode.locality_queries(conflict):
         point = places.lookup(query)
         if point:
@@ -76,7 +86,7 @@ def _wards(works, conflicts):
                                                  -min(w["roads"], w["lines"]), w["ward"]))
 
 
-def data(works, places, listed=None):
+def data(works, places, listed=None, ward_map=None):
     conflicts = []
     for conflict in match.find_conflicts(works):
         best = conflict.hits[0]
@@ -87,9 +97,9 @@ def data(works, places, listed=None):
             "locality": queries[0].rsplit(",", 1)[0] if queries else "",
             "id": conflict.road.tender_id, "priority": conflict.priority,
             "order": conflict.order, "level": best.level, "shared": best.shared,
-            "ward": next((w for w in [conflict.road.ward] + [h.pipe.ward for h in conflict.hits] if w), None),
+            "ward": _ward(conflict),
             "places": sorted({*conflict.road.place_names.values(), *best.pipe.place_names.values()}),
-            "point": _point(conflict, places), "road": _notice(conflict.road), "lines": lines})
+            "point": _point(conflict, places, ward_map), "road": _notice(conflict.road), "lines": lines})
     counts = {"listed": len(works) if listed is None else listed,
               "works": len(works), "roads": sum(w.kind == "road" for w in works),
               "lines": sum(w.kind in match.LINE_KINDS for w in works),

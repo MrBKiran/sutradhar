@@ -29,6 +29,14 @@
       && (!query || words(c).includes(query)));
   };
 
+  // How exact a map point is: what it marks, and the size of the shaded circle in metres.
+  const PRECISION = {
+    block: { marks: "the block, not the street or a house", radius: 300 },
+    locality: { marks: "the neighbourhood, not the street or a house", radius: 500 },
+    ward: { marks: "the whole ward, not the street or a house", radius: 1000 },
+  };
+  const precision = (point) => PRECISION[point.precision] || PRECISION.locality;
+
   /* Evidence panel */
 
   function highlight(title, shared, level) {
@@ -130,7 +138,9 @@
         road.status === "aoc" ? el("span", { class: "tag awarded" }, "road contract awarded") : null),
       el("div", { class: "next" }, el("h3", null, "Suggested next step"), el("p", null, nextStep(conflict))),
       el("p", null, "Match: " + conflict.level + " (" + conflict.shared.join(", ") + "). " + ORDER_TEXT[conflict.order]),
-      el("p", { class: "small" }, conflict.point ? "Mapped near: " + conflict.point.matched + "." : "Not on the map: no OpenStreetMap feature carries this locality's name."),
+      el("p", { class: "small" }, conflict.point
+        ? "Approximate map point: " + conflict.point.matched + ". It marks " + precision(conflict.point).marks + "."
+        : "Not on the map: neither the city's ward map nor OpenStreetMap shows this locality."),
       ...[].concat(houseChart(conflict) || []),
       el("ol", { class: "timeline", "aria-label": "Notices in date order" }, ...notices.map((n) => n.card)));
 
@@ -197,7 +207,9 @@
     maxZoom: 19, attribution: "&copy; OpenStreetMap contributors",
   }).addTo(map);
   const COLOURS = { high: "#c4261d", medium: "#f5b301", low: "#52606d" };
-  const markers = L.layerGroup().addTo(map);
+  const markers = L.layerGroup([], {
+    attribution: '<a href="https://kmc.up.nic.in/images/Kanpur_City_Map_2017.pdf">Kanpur Nagar Nigam ward map, 2017</a>',
+  }).addTo(map);
 
   function showMarkers() {
     markers.clearLayers();
@@ -212,6 +224,12 @@
     for (const group of spots.values()) {
       const chosen = group.includes(selected);
       const top = chosen ? selected : group[0];
+      if (chosen) {
+        L.circle([top.point.lat, top.point.lon], {
+          radius: precision(top.point).radius, interactive: false,
+          color: "#202b36", weight: 1.5, dashArray: "5 5", fillColor: COLOURS[top.priority], fillOpacity: 0.18,
+        }).addTo(markers).bringToBack();
+      }
       const marker = L.circleMarker([top.point.lat, top.point.lon], {
         radius: chosen ? 15 : 10, color: chosen ? "#202b36" : "#fff", weight: chosen ? 4 : 2,
         fillColor: COLOURS[top.priority], fillOpacity: 0.95,
@@ -225,9 +243,9 @@
     }
     const note = byId("map-note");
     note.hidden = !selected || Boolean(selected.point);
-    note.textContent = note.hidden ? "" : wardName(selected) + " is not on the map: OpenStreetMap has no feature for this locality. The Timeline view shows every match.";
+    note.textContent = note.hidden ? "" : wardName(selected) + " is not on the map: neither the city's ward map nor OpenStreetMap shows this locality. The Timeline view shows every match.";
     const placed = shown.filter((c) => c.point).length;
-    byId("map-caption").textContent = placed + " of " + shown.length + " shown conflicts can be placed. A point marks a locality in OpenStreetMap, not a house or a street.";
+    byId("map-caption").textContent = placed + " of " + shown.length + " shown conflicts are on the map. Every point is approximate: it marks a block, neighbourhood or ward, never a street or a house.";
   }
 
   /* Timeline: one row per conflict, road and line tenders on a shared date axis. */

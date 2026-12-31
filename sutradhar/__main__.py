@@ -4,7 +4,7 @@ import functools
 import http.server
 from pathlib import Path
 
-from . import build, collect, geocode
+from . import build, collect, geocode, wardmap
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parent.parent
 def run_build(fetch=None):
     places = geocode.Geocoder(ROOT / "data" / "geocache.json", fetch=fetch)
     folder = ROOT / "data"
-    payload = build.data(build.read_works(folder), places, listed=build.count_listed(folder))
+    payload = build.data(build.read_works(folder), places, listed=build.count_listed(folder),
+                         ward_map=wardmap.WardMap(folder / "ward_map.json"))
     build.write_js(payload, ROOT / "dashboard" / "data.js")
     (ROOT / "reports").mkdir(exist_ok=True)
     build.write_report(payload, ROOT / "reports" / "conflicts.md")

@@ -69,6 +69,18 @@ class Data(unittest.TestCase):
         self.assertEqual(found["conflicts"][0]["point"]["matched"], "Kakadeo Station")
         self.assertEqual(found["counts"]["placed"], 1)
 
+    def test_the_city_ward_map_is_asked_first_with_the_ward_and_the_road_title(self):
+        class WardMap:
+            def lookup(self, ward, title):
+                return {"lat": 26.474, "lon": 80.2902, "matched": "Naveen Nagar"} \
+                    if (ward, title) == (30, ROAD) else None
+
+        class Places:
+            def lookup(self, query):
+                return {"lat": 1, "lon": 1, "matched": "elsewhere"}
+        found = build.data(works(), Places(), ward_map=WardMap())
+        self.assertEqual(found["conflicts"][0]["point"]["matched"], "Naveen Nagar")
+
     def test_the_page_data_file_is_a_script_holding_the_json(self):
         with tempfile.TemporaryDirectory() as folder:
             build.write_js(self.data(), Path(folder, "data.js"))

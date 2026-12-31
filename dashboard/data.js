@@ -7,7 +7,7 @@ window.SUTRADHAR = {
   "roads": 466,
   "lines": 434,
   "conflicts": 26,
-  "placed": 7
+  "placed": 25
  },
  "conflicts": [
   {
@@ -25,10 +25,10 @@ window.SUTRADHAR = {
     "Naveen Nagar"
    ],
    "point": {
-    "lat": 26.47355,
-    "lon": 80.29298,
-    "matched": "Kakadeo Station",
-    "display_name": "Kakadeo Station, Kanpur"
+    "lat": 26.474,
+    "lon": 80.2902,
+    "matched": "Naveen Nagar",
+    "precision": "locality"
    },
    "road": {
     "title": "Improvement work of drain and CC road from 117/L/220 to 117/L/225 in Mohalla L Block Naveen Nagar under Zone 6 Ward 30 Ambedkar Nagar",
@@ -98,7 +98,12 @@ window.SUTRADHAR = {
    "places": [
     "Sakera State"
    ],
-   "point": null,
+   "point": {
+    "lat": 26.4534,
+    "lon": 80.3338,
+    "matched": "Rakhi Mandi",
+    "precision": "locality"
+   },
    "road": {
     "title": "Repair, beautification and construction of building of boundary wall of public place in Rakhi Mandi under Zone-5/Ward-6 and improvement work of streets by CC in various streets in Sakera State 84/83.",
     "kind": "road",
@@ -194,7 +199,12 @@ window.SUTRADHAR = {
     "Colonel Ganj",
     "Rmaeshwar Mandir"
    ],
-   "point": null,
+   "point": {
+    "lat": 26.4718,
+    "lon": 80.3377,
+    "matched": "Colonel Ganj, block 101",
+    "precision": "block"
+   },
    "road": {
     "title": "Const. work of Internal lanes by C.C. from H No. 101/39 Gate Irfan house to 101/262, 101/348 behind the mosque to Medical Store and HNo. 101/339 and HNo. 101/141 to 101/142 and 101/145 and from 101/01 Tara Garments to Classic Garments 101/41 and",
     "kind": "road",
@@ -272,7 +282,12 @@ window.SUTRADHAR = {
    "places": [
     "Saray Masjid"
    ],
-   "point": null,
+   "point": {
+    "lat": 26.4603,
+    "lon": 80.3576,
+    "matched": "Harbans Mohal",
+    "precision": "locality"
+   },
    "road": {
     "title": "zone-01 ward-76 Harvansh Mohal ke antargat 65/01 se Kacchi Saray Masjid se Gagan Apartment hote hue Patang wali gali se Milan Sweet House se hote 65/245 wa 64/11 ke Pass ki Galiyo ka C.C Road Ka Nirmman Ka Karya",
     "kind": "road",
@@ -329,7 +344,12 @@ window.SUTRADHAR = {
    "places": [
     "Ambedkar Nagar"
    ],
-   "point": null,
+   "point": {
+    "lat": 26.481,
+    "lon": 80.294,
+    "matched": "Ambedkar Nagar, Kakadeo",
+    "precision": "locality"
+   },
    "road": {
     "title": "Improvement work of street by drain and CC from house 117/K/570 of Shalu Rajput to house of Rajendra Khare in Mohalla Ambedkar Nagar under Zone 6 Ward 30 Ambedkar Nagar.",
     "kind": "road",
@@ -382,7 +402,12 @@ window.SUTRADHAR = {
    "places": [
     "Wali Masjid"
    ],
-   "point": null,
+   "point": {
+    "lat": 26.4701,
+    "lon": 80.3456,
+    "matched": "Nai Sarak",
+    "precision": "locality"
+   },
    "road": {
     "title": "zone-01 ward-103 Parade Ke Antargat nayi sadak Choti Eidgah ke bagal wali wali gali H.N 93/87 se 93/163 wa 93/164 Foolwali gali 93/110 wa 93/173 wa 93/67 tak wa 93/103 Siya Wali Masjid tak Road ka C.C Dwraa JKa Nirmman Karya",
     "kind": "road",
@@ -458,7 +483,12 @@ window.SUTRADHAR = {
     "Inter College",
     "Omkareshwar School"
    ],
-   "point": null,
+   "point": {
+    "lat": 26.3984,
+    "lon": 80.3548,
+    "matched": "New Azad Nagar",
+    "precision": "locality"
+   },
    "road": {
     "title": "Improvement of Side Patari by I/L tiles and Drain from Dixit House To Hari Interprises Via Radhika Inter College Near Omkareshwar School in New Azad Nagar ward 46 Zone-2",
     "kind": "road",
@@ -502,7 +532,12 @@ window.SUTRADHAR = {
     "Fazal Ganj",
     "Gadariyan Purwa"
    ],
-   "point": null,
+   "point": {
+    "lat": 26.4585,
+    "lon": 80.3045,
+    "matched": "Gadariyan Purwa",
+    "precision": "locality"
+   },
    "road": {
     "title": "Road improvement work using HMP from gopi kabadi to police chauki in gadariyan purwa in fajalganj at ward 20 in zone 05",
     "kind": "road",
@@ -638,10 +673,10 @@ window.SUTRADHAR = {
     "Purani Basti"
    ],
    "point": {
-    "lat": 26.47355,
-    "lon": 80.29298,
-    "matched": "Kakadeo Station",
-    "display_name": "Kakadeo Station, Kanpur"
+    "lat": 26.4766,
+    "lon": 80.2886,
+    "matched": "Kakadeo Gaon",
+    "precision": "locality"
    },
    "road": {
     "title": "Improvement work of road by drain and CC from house no. 117/98A1 Dhiru Singh Chandels house to Pramod Mishras house in Mohalla Kakadev Purani Basti under Zone-6 Ward-30 Ambedkar Nagar.",
@@ -711,7 +746,12 @@ window.SUTRADHAR = {
    "places": [
     "Vikas Nagar"
    ],
-   "point": null,
+   "point": {
+    "lat": 26.4949,
+    "lon": 80.2853,
+    "matched": "Vikas Nagar",
+    "precision": "locality"
+   },
    "road": {
     "title": "Patch work work by hotmix plant at various places in Vikas Nagar under Zone-06 Ward-43 Nawabganj.",
     "kind": "road",
@@ -772,10 +812,10 @@ window.SUTRADHAR = {
     "Nehru School"
    ],
    "point": {
-    "lat": 26.46671,
-    "lon": 80.30508,
-    "matched": "Govind Nagar Road",
-    "display_name": "Govind Nagar Road, Kanpur"
+    "lat": 26.4477,
+    "lon": 80.3107,
+    "matched": "Ward 48, Govind Nagar South",
+    "precision": "ward"
    },
    "road": {
     "title": "Road improvement work using HMP infront of chacha nehru school in govind nagar south at ward 48 in zone 5",
@@ -825,10 +865,10 @@ window.SUTRADHAR = {
     "Govind Nagar"
    ],
    "point": {
-    "lat": 26.46671,
-    "lon": 80.30508,
-    "matched": "Govind Nagar Road",
-    "display_name": "Govind Nagar Road, Kanpur"
+    "lat": 26.4477,
+    "lon": 80.3107,
+    "matched": "Ward 48, Govind Nagar South",
+    "precision": "ward"
    },
    "road": {
     "title": "Road improvement work from Nandlal Road to Hari Palace under Zone-05 Ward-48 Govind Nagar South..",
@@ -877,7 +917,12 @@ window.SUTRADHAR = {
    "places": [
     "Gandhi Nagar"
    ],
-   "point": null,
+   "point": {
+    "lat": 26.4665,
+    "lon": 80.3273,
+    "matched": "Gandhi Nagar",
+    "precision": "locality"
+   },
    "road": {
     "title": "Road improvement work by HMP from Gopal Talkies to Ankit Bartan Bhandar, falling in Gandhi Nagar under Ward-49, Zone-04.",
     "kind": "road",
@@ -942,7 +987,12 @@ window.SUTRADHAR = {
     "Azad Nagar",
     "Indira Nagar"
    ],
-   "point": null,
+   "point": {
+    "lat": 26.5116,
+    "lon": 80.2627,
+    "matched": "Indira Nagar",
+    "precision": "locality"
+   },
    "road": {
     "title": "Road improvement work using a hot-mix plant in the New Azad Nagar locality (under Zone 6, Ward 17, Naramau), extending from the Indira Nagar main road and encompassing the area around the park.",
     "kind": "road",
@@ -987,10 +1037,10 @@ window.SUTRADHAR = {
     "Kidwai Nagar"
    ],
    "point": {
-    "lat": 26.44099,
-    "lon": 80.34199,
-    "matched": "Kidwai Nagar",
-    "display_name": "Kidwai Nagar, Kanpur"
+    "lat": 26.4255,
+    "lon": 80.3159,
+    "matched": "Keshav Nagar",
+    "precision": "locality"
    },
    "road": {
     "title": "Imp. C.C. Road With White toping Road from W- Block Keshav Nagar in Canal patri in main road Yamaha Showroom to Chaurasiya Pan shop in ward 18 Zone 03",
@@ -1012,13 +1062,13 @@ window.SUTRADHAR = {
      "bid_close": "2026-07-01",
      "status": "",
      "houses": {
-      "128": [
-       133,
-       244
-      ],
       "127": [
        324,
        324
+      ],
+      "128": [
+       133,
+       244
       ]
      },
      "level": "same named place",
@@ -1043,7 +1093,12 @@ window.SUTRADHAR = {
    "places": [
     "Jawahar Nagar"
    ],
-   "point": null,
+   "point": {
+    "lat": 26.467,
+    "lon": 80.3223,
+    "matched": "Jawahar Nagar",
+    "precision": "locality"
+   },
    "road": {
     "title": "Road improvement work using a hot-mix plant, from Geeta Electricals to house number 109/211, Jawahar Nagar under Ward-05, Zone-04.",
     "kind": "road",
@@ -1113,7 +1168,12 @@ window.SUTRADHAR = {
     "Azad Nagar",
     "Public School"
    ],
-   "point": null,
+   "point": {
+    "lat": 26.3984,
+    "lon": 80.3548,
+    "matched": "New Azad Nagar",
+    "precision": "locality"
+   },
    "road": {
     "title": "Improvement of Road and Drain from Naresh Gautam To RR Verma behind Sat Sevak Public School in Satbari Road New Azad Nagar ward46 Under Zone02",
     "kind": "road",
@@ -1158,10 +1218,10 @@ window.SUTRADHAR = {
     "Kidwai Nagar"
    ],
    "point": {
-    "lat": 26.44099,
-    "lon": 80.34199,
-    "matched": "Kidwai Nagar",
-    "display_name": "Kidwai Nagar, Kanpur"
+    "lat": 26.4386,
+    "lon": 80.3298,
+    "matched": "Kidwai Nagar Sabzi Mandi, Block O",
+    "precision": "block"
    },
    "road": {
     "title": "Imp. Of C.C. Road from Sabj Mandi O Block Kidwai Nagar in bank off Indian to house No 86 in ward 14 Zone 03",
@@ -1227,7 +1287,12 @@ window.SUTRADHAR = {
     "Ravidas Puram",
     "Tope Nagar"
    ],
-   "point": null,
+   "point": {
+    "lat": 26.4355,
+    "lon": 80.2765,
+    "matched": "Ward 9, Ravidas Puram",
+    "precision": "ward"
+   },
    "road": {
     "title": "Road improvement work by HMP from Tatya Tope Nagar Phase 2 LIG 47 to Trimbakeshwar Mahadev Temple and from MIG 16 Dinesh Katiyar to Government Ration Shop under Zone 05 Ward 09 Ravidas Puram.",
     "kind": "road",
@@ -1286,7 +1351,12 @@ window.SUTRADHAR = {
    "places": [
     "Shyam Nagar"
    ],
-   "point": null,
+   "point": {
+    "lat": 26.4171,
+    "lon": 80.3673,
+    "matched": "Shyam Nagar, Block E",
+    "precision": "block"
+   },
    "road": {
     "title": "Improvement work of road by interlocking from S.K. Mishra to Ramu Prasad Near Mukteshwar Temple in E Block Shyam Nagar Ward 74 Under Zone02",
     "kind": "road",
@@ -1362,7 +1432,12 @@ window.SUTRADHAR = {
     "Azad Nagar",
     "Public School"
    ],
-   "point": null,
+   "point": {
+    "lat": 26.3984,
+    "lon": 80.3548,
+    "matched": "New Azad Nagar",
+    "precision": "locality"
+   },
    "road": {
     "title": "Improvement work of Road and Drain from Indrapal Gupta To Gagan Sahu Behind Sant Sevak Public School in Satbari Road New Azad Nagar Ward46 Under Zone02",
     "kind": "road",
@@ -1405,7 +1480,12 @@ window.SUTRADHAR = {
    "places": [
     "Shyam Nagar"
    ],
-   "point": null,
+   "point": {
+    "lat": 26.4186,
+    "lon": 80.364,
+    "matched": "Shyam Nagar, Block C",
+    "precision": "block"
+   },
    "road": {
     "title": "Improvement of the roadside area using interlocking tiles, located near the Indane Gas Agency and opposite the SBI ATM in D.A. Market, C-Block, Shyam Nagar Zone 2, Ward 74.",
     "kind": "road",
@@ -1480,7 +1560,12 @@ window.SUTRADHAR = {
    "places": [
     "Ashok Nagar"
    ],
-   "point": null,
+   "point": {
+    "lat": 26.4762,
+    "lon": 80.32,
+    "matched": "Ward 37, Ashok Nagar",
+    "precision": "ward"
+   },
    "road": {
     "title": "Patch repair work using HMP (Hot Mix Plant) from Coca-Cola Square to Amar Jawan Chowk and from Rajiv Vatika to Tulsi Upvan, in Ashok Nagar under Ward-37, Zone-04.",
     "kind": "road",
@@ -1550,7 +1635,12 @@ window.SUTRADHAR = {
     "Generalganj Chauraha",
     "Maniram Bagiya"
    ],
-   "point": null,
+   "point": {
+    "lat": 26.4672,
+    "lon": 80.3495,
+    "matched": "Maniram Bagiya",
+    "precision": "locality"
+   },
    "road": {
     "title": "zone-01 ward-104 Genralganj ke antaragt Mestan Road se Lathi Mohal (Maniram Bagiya ) Ka C.C Dwra Sadak Ka Nirmman KA Karya",
     "kind": "road",
@@ -1599,10 +1689,10 @@ window.SUTRADHAR = {
     "Govind Nagar"
    ],
    "point": {
-    "lat": 26.46671,
-    "lon": 80.30508,
-    "matched": "Govind Nagar Road",
-    "display_name": "Govind Nagar Road, Kanpur"
+    "lat": 26.4494,
+    "lon": 80.3158,
+    "matched": "Govind Nagar, Blocks D and E",
+    "precision": "block"
    },
    "road": {
     "title": "Improvement of different lane interlocking work from govind nagar east d-block and e-block Under Ward-93 Zone-5",

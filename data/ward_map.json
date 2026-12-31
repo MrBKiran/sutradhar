@@ -1,0 +1,42 @@
+{
+ "source": "Kanpur Nagar Nigam, Delimitation of Wards 2017",
+ "url": "https://kmc.up.nic.in/images/Kanpur_City_Map_2017.pdf",
+ "units": "x and y are PDF points from the top left corner of the map sheet",
+ "control_points": [
+  {"name": "Ghantaghar crossing", "x": 2598, "y": 1245, "lat": 26.45723, "lon": 80.34986},
+  {"name": "Jareeb Chowki crossing", "x": 2227.5, "y": 1151.5, "lat": 26.4631, "lon": 80.32245},
+  {"name": "Gol Chauraha", "x": 1989, "y": 894, "lat": 26.47943, "lon": 80.30566},
+  {"name": "JK Temple", "x": 1983, "y": 991, "lat": 26.47357, "lon": 80.30529},
+  {"name": "Kanpur Bypass at Hamirpur Road", "x": 2171.9, "y": 1795.1, "lat": 26.42122, "lon": 80.31925},
+  {"name": "Kidwai Nagar Avenue at Tar Bangaliya Road", "x": 2397.5, "y": 1699.5, "lat": 26.42732, "lon": 80.33534},
+  {"name": "Kanpur Bypass at the ordnance depot road", "x": 2656.2, "y": 2017, "lat": 26.40681, "lon": 80.35492},
+  {"name": "Panki Road at the Lower Ganga Canal", "x": 1175.8, "y": 983.8, "lat": 26.47402, "lon": 80.24694},
+  {"name": "Panki Mandir Tiraha", "x": 1052.1, "y": 1055.5, "lat": 26.46929, "lon": 80.23795},
+  {"name": "Ganga Ganj Colony, north-east corner", "x": 894.6, "y": 988, "lat": 26.47361, "lon": 80.22642},
+  {"name": "Railway at Hamirpur Road", "x": 2359.4, "y": 1325.1, "lat": 26.4523, "lon": 80.33275}
+ ],
+ "places": [
+  {"ward": 5, "named": "jawahar nagar", "label": "Jawahar Nagar", "x": 2219, "y": 1092, "precision": "locality"},
+  {"ward": 6, "named": "rakhi mandi", "label": "Rakhi Mandi", "x": 2376, "y": 1301, "precision": "locality"},
+  {"ward": 9, "named": "ravidas puram", "label": "Ward 9, Ravidas Puram", "x": 1581, "y": 1575, "precision": "ward"},
+  {"ward": 14, "named": "o block kidwai nagar", "label": "Kidwai Nagar Sabzi Mandi, Block O", "x": 2318.5, "y": 1528, "precision": "block"},
+  {"ward": 17, "named": "indira nagar", "label": "Indira Nagar", "x": 1401, "y": 405, "precision": "locality"},
+  {"ward": 18, "named": "keshav nagar", "label": "Keshav Nagar", "x": 2124, "y": 1729, "precision": "locality"},
+  {"ward": 20, "named": "gadariyan purwa", "label": "Gadariyan Purwa", "x": 1972, "y": 1222, "precision": "locality"},
+  {"ward": 30, "named": "naveen nagar", "label": "Naveen Nagar", "x": 1776, "y": 984, "precision": "locality"},
+  {"ward": 30, "named": "kakadev purani basti", "label": "Kakadeo Gaon", "x": 1754, "y": 943, "precision": "locality"},
+  {"ward": 30, "named": "mohalla ambedkar nagar", "label": "Ambedkar Nagar, Kakadeo", "x": 1830, "y": 876, "precision": "locality"},
+  {"ward": 37, "named": "ashok nagar", "label": "Ward 37, Ashok Nagar", "x": 2189, "y": 951, "precision": "ward"},
+  {"ward": 43, "named": "vikas nagar", "label": "Vikas Nagar", "x": 1712, "y": 662, "precision": "locality"},
+  {"ward": 46, "named": "new azad nagar", "label": "New Azad Nagar", "x": 2657.5, "y": 2148, "precision": "locality"},
+  {"ward": 48, "named": "govind nagar", "label": "Ward 48, Govind Nagar South", "x": 2056, "y": 1389, "precision": "ward"},
+  {"ward": 49, "named": "gandhi nagar", "label": "Gandhi Nagar", "x": 2289, "y": 1100, "precision": "locality"},
+  {"ward": 74, "named": "e block shyam nagar", "label": "Shyam Nagar, Block E", "x": 2834, "y": 1860, "precision": "block"},
+  {"ward": 74, "named": "c block shyam nagar", "label": "Shyam Nagar, Block C", "x": 2789, "y": 1837, "precision": "block"},
+  {"ward": 76, "named": "harvansh mohal", "label": "Harbans Mohal", "x": 2707, "y": 1196, "precision": "locality"},
+  {"ward": 93, "named": "govind nagar east d block and e block", "label": "Govind Nagar, Blocks D and E", "x": 2127, "y": 1362, "precision": "block"},
+  {"ward": 103, "named": "nayi sadak", "label": "Nai Sarak", "x": 2542, "y": 1045, "precision": "locality"},
+  {"ward": 104, "named": "maniram bagiya", "label": "Maniram Bagiya", "x": 2596, "y": 1090, "precision": "locality"},
+  {"ward": 110, "named": "colonel ganj", "label": "Colonel Ganj, block 101", "x": 2433, "y": 1018, "precision": "block"}
+ ]
+}

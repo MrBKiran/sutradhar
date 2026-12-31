@@ -33,7 +33,7 @@ letters, and hundreds of small works are tendered across a city.
 
 | Dashboard view | Use it to |
 | --- | --- |
-| Map | See where matches fall, at locality level |
+| Map | See roughly where matches fall, by block, neighbourhood or ward |
 | Timeline | See which work was tendered first, and by how much |
 | Wards | Find the wards where two departments most need to talk |
 
@@ -68,7 +68,7 @@ flowchart LR
   P -. "one-off run,<br/>not in the build" .-> L
   L --> R["landmarks.py<br/>ward, house numbers,<br/>places, work type"]
   R --> M["match.py<br/>evidence, order, priority"]
-  M --> G["geocode.py<br/>locality points, cached"]
+  M --> G["wardmap.py<br/>place names on the city's ward map"]
   G --> O["build.py"]
   O --> J["dashboard/data.js"]
   O --> Q["reports/conflicts.md"]
@@ -84,7 +84,8 @@ JavaScript with no build step, so it can be hosted anywhere.
 | Collect notices from the UP information portal | `sutradhar/collect.py` | Tested against a saved answer format, not run live |
 | Read scanned or Hindi PDFs into works | `prompts/extraction_prompt.txt`, `load.extraction` | Run once on Adaption: 42 Lucknow notices gave 187 works (answers not in this repository) |
 | Read ward, house numbers and places from titles | `sutradhar/landmarks.py` | Built |
-| Place on the map, locality level | `sutradhar/geocode.py` | Built; OpenStreetMap knows few Kanpur localities |
+| Place on the map by block, neighbourhood or ward | `sutradhar/wardmap.py`, `data/ward_map.json` | Built; 25 of the 26 matches placed |
+| Look up other localities on OpenStreetMap | `sutradhar/geocode.py` | Built as a fallback; OpenStreetMap knows few Kanpur localities |
 | Match road works with line works | `sutradhar/match.py` | Built |
 | Home page and dashboard | `dashboard/` | Built |
 
@@ -107,9 +108,9 @@ pages opened from a file.
 Pushing to `main` publishes `dashboard/` to GitHub Pages. Tests run on every push and pull request.
 
 ```
-sutradhar/    the pipeline (collect, load, landmarks, match, geocode, build)
+sutradhar/    the pipeline (collect, load, landmarks, match, wardmap, geocode, build)
 dashboard/    home page (index.html), dashboard (dashboard.html) and their assets
-data/         tender listings, checked details and the geocoding cache
+data/         tender listings, checked details, ward-map places and the geocoding cache
 prompts/      the PDF extraction prompt
 reports/      the written conflict report
 tests/        unit tests
@@ -131,6 +132,29 @@ are ignored. Order comes from publish dates where both are known, otherwise clos
 | Same address or overlapping numbers | High | Medium |
 | Same named place | Medium | Low |
 
+## How matches are placed on the map
+
+Tender notices give no coordinates, and OpenStreetMap knows few Kanpur localities. The city's own
+[2017 ward map](https://kmc.up.nic.in/images/Kanpur_City_Map_2017.pdf) prints most of them, so
+SUTRADHAR uses that. The map is a drawing without coordinates, so `sutradhar/wardmap.py` lines it up
+with OpenStreetMap through 11 road crossings and corners that can be seen on both. Leaving each one
+out in turn, the fit finds it again to within 70 m (root mean square 43 m).
+
+That is the error of the fit, not of a point. A point marks where the map prints a name, so it is
+only as exact as the name:
+
+| Shown as | Matches | What the point marks |
+| --- | --- | --- |
+| Block | 5 | A named block, such as Shyam Nagar Block E |
+| Neighbourhood | 16 | A locality, such as Harbans Mohal |
+| Ward | 4 | A whole ward, where the map names nothing smaller that fits |
+
+15 of the localities also have a position on Wikimapia, in the India Post directory or on Mappls,
+and the points agree with it to within 600 m. Positions were read off the map by hand and are listed
+in `data/ward_map.json`.
+
+Shatabdi Nagar (ward 50) stays off the map, because the ward map names only its gate.
+
 ## Data sources
 
 - `data/kanpur_jalkal_listing.csv` (580 tenders) and `data/kanpur_kmc_listing.csv` (800, the most
@@ -147,7 +171,7 @@ are ignored. Order comes from publish dates where both are known, otherwise clos
 
 - Title text only. It does not know the shape or length of a street.
 - Tender dates are not work dates.
-- Map points are approximate, and only 7 of the 26 matches have one.
+- Map points are approximate. They mark a block, neighbourhood or ward, never a street or a house.
 - No accuracy figure yet: the matches have not been checked on the ground.
 
 ## Roadmap
@@ -164,7 +188,7 @@ are ignored. Order comes from publish dates where both are known, otherwise clos
 
 **Infrastructure**
 - A backend and database once data updates continuously, instead of a rebuilt `data.js`.
-- A better Kanpur gazetteer, since OpenStreetMap knows few localities.
+- Ward and street shapes as map data, to place works along a street instead of at a printed name.
 - Monitoring, so a broken collection run is noticed.
 
 **Product**
@@ -178,4 +202,5 @@ are ignored. Order comes from publish dates where both are known, otherwise clos
 - [Barlow](https://github.com/jpt/barlow) typeface, SIL Open Font License, in `dashboard/vendor/fonts/`
 - Map data and tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors;
   place lookup by [Nominatim](https://nominatim.org)
+- Place names from the [Kanpur Nagar Nigam ward map, 2017](https://kmc.up.nic.in/images/Kanpur_City_Map_2017.pdf)
 - [Adaption](https://adaptionlabs.ai) for reading PDFs
