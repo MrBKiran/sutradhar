@@ -4,39 +4,151 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>SUTRADHAR: road and pipe conflicts</title>
-  <link rel="stylesheet" href="vendor/leaflet.css">
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="SUTRADHAR reads government tender notices and flags roads that may be dug up again for a sewer or water line.">
+  <title>SUTRADHAR: find the roads about to be dug up twice</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
-  <header>
-    <div>
-      <h1>SUTRADHAR</h1>
-      <p>Roads likely to be dug up again for a sewer or water line. <span id="city"></span></p>
-    </div>
-    <dl id="counts"></dl>
+  <header class="bar">
+    <a class="wordmark" href="./"><img src="favicon.svg" alt="">SUTRADHAR</a>
+    <nav aria-label="Main">
+      <a href="#problem">The problem</a>
+      <a href="#how">How it works</a>
+      <a href="#results">Results</a>
+      <a href="#inside">Dashboard</a>
+      <a href="#limits">Data and limits</a>
+      <a href="https://github.com/MrBKiran/sutradhar">GitHub</a>
+    </nav>
+    <a class="button" href="dashboard.html">Open the dashboard</a>
   </header>
-  <p id="note" class="note"></p>
+
   <main>
-    <section class="list" aria-label="Possible conflicts">
-      <div class="toolbar">
-        <select id="filter" aria-label="Priorities to show">
-          <option value="top">High and medium</option>
-          <option value="all">All matches</option>
-          <option value="high">High only</option>
-        </select>
-        <button id="export" type="button">Export verdicts</button>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+        <h1>Find the roads that are about to be dug up twice</h1>
+        <p class="lede">SUTRADHAR reads government tender notices and flags where a road and a sewer or water line are being tendered for the same stretch, while there is still time to put them in the right order.</p>
+        <p class="actions">
+          <a class="button" href="dashboard.html">Open the dashboard</a>
+          <a class="button ghost" id="case-link" href="dashboard.html">See the strongest case</a>
+        </p>
+        </div>
+        <figure class="street" id="street" hidden></figure>
       </div>
-      <ol id="conflicts"></ol>
+      <div class="lanes" aria-hidden="true"></div>
     </section>
-    <section class="map" aria-label="Map">
-      <div id="map"></div>
-      <p class="caption">Points are approximate: the nearest OpenStreetMap feature named after the locality. Conflicts with no such feature are listed but not mapped.</p>
+
+    <section id="problem">
+      <div class="wrap split">
+        <div>
+          <h2>Two departments, two tenders, one street</h2>
+          <p>A city body tenders a new road. A water utility tenders a sewer line under the same houses. Each notice is published on its own, and nobody lines them up.</p>
+          <p>If the road is laid first, it is cut open for the pipe. The money is spent twice, and residents live with a broken road again.</p>
+        </div>
+        <dl class="why">
+          <div><dt>No shared map</dt><dd>Notices give locations as ward numbers, house numbers and landmarks, not coordinates.</dd></div>
+          <div><dt>Mixed language</dt><dd>Titles mix English with Hindi written in Latin letters, so the same place is spelt several ways.</dd></div>
+          <div><dt>Too many to read</dt><dd>Hundreds of small road and line works are tendered across a city's wards.</dd></div>
+        </dl>
+      </div>
     </section>
-    <section class="evidence" aria-live="polite" aria-label="Evidence" id="evidence"></section>
+
+    <section id="how" class="tinted">
+      <div class="wrap">
+        <h2>From a notice title to a decision</h2>
+        <figure class="parse" id="parse" hidden></figure>
+        <ol class="steps">
+          <li><h3>Read</h3><p>Take the ward, house numbers, named places and type of work out of each title.</p></li>
+          <li><h3>Match</h3><p>Pair road works with sewer and water-line works in the same city and ward.</p></li>
+          <li><h3>Order</h3><p>Compare publish dates, or closing dates when a publish date is missing.</p></li>
+          <li><h3>Decide</h3><p>An officer reads both notices side by side, records a verdict and exports the list.</p></li>
+        </ol>
+        <h3 class="table-title">How priority is set</h3>
+        <div class="scroll">
+          <table class="rules">
+            <thead><tr><th scope="col">What the two notices share</th><th scope="col">Road tendered first</th><th scope="col">Any other order</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">The same house number</th><td class="high">High</td><td class="medium">Medium</td></tr>
+              <tr><th scope="row">Overlapping house-number ranges</th><td class="high">High</td><td class="medium">Medium</td></tr>
+              <tr><th scope="row">The same named place</th><td class="medium">Medium</td><td class="low">Low</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="wrap">
+        <h2>What it found in Kanpur</h2>
+        <ol class="funnel" id="funnel"></ol>
+        <p class="small">These are matches on paper from historical listings. None has been checked on site.</p>
+        <p><a class="button dark" href="dashboard.html">Review the matches</a></p>
+      </div>
+    </section>
+
+    <section id="inside" class="tinted">
+      <div class="wrap">
+        <h2>Inside the dashboard</h2>
+        <div class="switch" role="group" aria-label="Screenshot to show">
+          <button type="button" data-shot="evidence" aria-pressed="true">Evidence and map</button>
+          <button type="button" data-shot="timeline" aria-pressed="false">Timeline</button>
+          <button type="button" data-shot="wards" aria-pressed="false">Wards</button>
+        </div>
+        <figure class="shot">
+          <a href="dashboard.html"><img id="shot" src="img/evidence.jpg" width="1280" height="820" loading="lazy" alt="The dashboard: matched works on the left, a Kanpur map in the middle, both notices and a suggested next step on the right."></a>
+          <figcaption id="shot-text">Read both notices side by side, see what they share, and record a verdict.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Who it is for</h2>
+        <dl class="roles">
+          <div><dt>Municipal road engineers</dt><dd>See which road to hold back until the line underneath it is in.</dd></div>
+          <div><dt>Water and sewer utilities</dt><dd>See which lines have to be laid first because a road is already tendered.</dd></div>
+          <div><dt>Auditors and residents</dt><dd>Every flag links to the notices it came from, so anyone can check it.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="limits" class="tinted">
+      <div class="wrap split">
+        <div>
+          <h2>Data and limits</h2>
+          <ul>
+            <li>Kanpur listings come from tenderkart.in, a third-party site, not the official portal. They were collected on 28 December 2026 and are not live.</li>
+            <li>Only tender titles are read, so the length and shape of a street are unknown.</li>
+            <li>Tender dates are not work dates.</li>
+            <li>Map points mark a locality, not a house, and most matches cannot be placed.</li>
+            <li>There is no accuracy figure yet, because no match has been checked on the ground.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>What comes next</h2>
+          <ul>
+            <li>Collect notices from the official UP portal on a schedule.</li>
+            <li>Read full notice PDFs, including scanned Hindi ones, and feed the works into the same matcher.</li>
+            <li>Check flagged cases on site and publish how often they were right.</li>
+            <li>Place works at street level using ward and street data.</li>
+            <li>Alert the ward engineer when a new notice clashes with an open one.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </main>
-  <script src="vendor/leaflet.js"></script>
+
+  <footer>
+    <div class="wrap">
+      <p>SUTRADHAR was built for Hack Uttar Pradesh 2026, in Spatial Web and Smart Civic Infrastructure.</p>
+      <p><a href="https://github.com/MrBKiran/sutradhar">Source code and method on GitHub</a></p>
+    </div>
+  </footer>
+
   <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="common.js"></script>
+  <script src="home.js"></script>
 </body>
 </html>

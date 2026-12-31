@@ -31,11 +31,12 @@ def _area_names(works):
     return {pair for pair, count in counts.items() if count >= AREA_NAME_COUNT}
 
 
-def _ranges(houses):
+def house_ranges(houses):
+    """{block: [lowest, highest]} house number named, for example {"117/L": [110, 352]}."""
     spans = {}
     for block, number in houses:
         low, high = spans.get(block, (number, number))
-        spans[block] = (min(low, number), max(high, number))
+        spans[block] = [min(low, number), max(high, number)]
     return spans
 
 
@@ -51,7 +52,7 @@ def _evidence(road, pipe, area_names):
         return "same address", [f"{block}/{number:02d}" for block, number in sorted(same)]
     if not wards_known:
         return None
-    road_spans, pipe_spans = _ranges(road.houses), _ranges(pipe.houses)
+    road_spans, pipe_spans = house_ranges(road.houses), house_ranges(pipe.houses)
     crossing = []
     for block in sorted(road_spans.keys() & pipe_spans.keys()):
         (low_a, high_a), (low_b, high_b) = road_spans[block], pipe_spans[block]

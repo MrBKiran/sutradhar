@@ -32,11 +32,20 @@ def read_works(data_folder):
     return apply_details(works, folder / "kanpur_details.csv")
 
 
+def count_listed(data_folder):
+    """Rows in the listing files, before anything is filtered out."""
+    total = 0
+    for name in LISTINGS:
+        with open(Path(data_folder) / name, encoding="utf-8") as handle:
+            total += sum(1 for _ in csv.DictReader(handle))
+    return total
+
+
 def _notice(work):
     return {"title": work.title, "kind": work.kind, "authority": work.authority,
             "url": work.url if work.url.startswith("https://") else "",
             "published": str(work.published or ""), "bid_close": str(work.bid_close or ""),
-            "status": work.status}
+            "status": work.status, "houses": match.house_ranges(work.houses)}
 
 
 def _point(conflict, places):
@@ -47,7 +56,27 @@ def _point(conflict, places):
     return None
 
 
-def data(works, places):
+def _wards(works, conflicts):
+    """Road and line works per ward, busiest for coordination first."""
+    wards = {}
+    for work in works:
+        if work.ward is None:
+            continue
+        row = wards.setdefault(work.ward, {"ward": work.ward, "locality": "", "roads": 0,
+                                           "lines": 0, "conflicts": 0, "strong": 0})
+        row["roads"] += work.kind == "road"
+        row["lines"] += work.kind in match.LINE_KINDS
+    for conflict in conflicts:
+        row = wards.get(conflict["ward"])
+        if row:
+            row["conflicts"] += 1
+            row["strong"] += conflict["priority"] != "low"
+            row["locality"] = row["locality"] or conflict["locality"]
+    return sorted(wards.values(), key=lambda w: (-w["strong"], -w["conflicts"],
+                                                 -min(w["roads"], w["lines"]), w["ward"]))
+
+
+def data(works, places, listed=None):
     conflicts = []
     for conflict in match.find_conflicts(works):
         best = conflict.hits[0]
@@ -61,10 +90,12 @@ def data(works, places):
             "ward": next((w for w in [conflict.road.ward] + [h.pipe.ward for h in conflict.hits] if w), None),
             "places": sorted({*conflict.road.place_names.values(), *best.pipe.place_names.values()}),
             "point": _point(conflict, places), "road": _notice(conflict.road), "lines": lines})
-    counts = {"works": len(works), "roads": sum(w.kind == "road" for w in works),
+    counts = {"listed": len(works) if listed is None else listed,
+              "works": len(works), "roads": sum(w.kind == "road" for w in works),
               "lines": sum(w.kind in match.LINE_KINDS for w in works),
               "conflicts": len(conflicts), "placed": sum(1 for c in conflicts if c["point"])}
-    return {"city": "Kanpur", "note": NOTE, "counts": counts, "conflicts": conflicts}
+    return {"city": "Kanpur", "note": NOTE, "counts": counts, "conflicts": conflicts,
+            "wards": _wards(works, conflicts)}
 
 
 def write_js(payload, path):

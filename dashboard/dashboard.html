@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>SUTRADHAR dashboard: road and pipe conflicts</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="wordmark" href="./"><img src="favicon.svg" alt="">SUTRADHAR</a>
+      <nav aria-label="Main">
+        <a href="./">Overview</a>
+        <a href="dashboard.html" aria-current="page">Dashboard</a>
+        <a href="https://github.com/MrBKiran/sutradhar">GitHub</a>
+      </nav>
+      <dl id="counts"></dl>
+    </div>
+    <div class="lanes" aria-hidden="true"></div>
+  </header>
+  <h1 class="visually-hidden">Possible road and pipe conflicts</h1>
+  <p id="note" class="note"></p>
+  <main>
+    <section class="list" aria-label="Possible conflicts">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search ward, place or house number" aria-label="Search ward, place or house number">
+        <div class="chips" id="filter" role="group" aria-label="Priorities to show"></div>
+        <button id="ward-chip" type="button" class="ward-chip" hidden></button>
+      </div>
+      <ol id="conflicts"></ol>
+      <div class="list-foot">
+        <span id="reviewed" class="small" role="status"></span>
+        <button id="export" type="button">Export CSV</button>
+      </div>
+    </section>
+    <section class="centre" aria-label="Views">
+      <div class="tabs" role="group" aria-label="View">
+        <button type="button" data-view="map" aria-pressed="true">Map</button>
+        <button type="button" data-view="timeline" aria-pressed="false">Timeline</button>
+        <button type="button" data-view="wards" aria-pressed="false">Wards</button>
+      </div>
+      <div class="view" id="view-map">
+        <div class="map-wrap">
+          <div id="map"></div>
+          <p class="map-note" id="map-note" hidden></p>
+          <ul class="map-key" aria-label="Marker colours">
+            <li><i class="high"></i>High</li><li><i class="medium"></i>Medium</li><li><i class="low"></i>Low</li>
+          </ul>
+        </div>
+        <p class="caption" id="map-caption"></p>
+      </div>
+      <div class="view" id="view-timeline" hidden></div>
+      <div class="view" id="view-wards" hidden></div>
+    </section>
+    <section class="evidence" aria-live="polite" aria-label="Evidence" id="evidence"></section>
+  </main>
+  <script src="vendor/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

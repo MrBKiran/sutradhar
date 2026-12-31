@@ -2,6 +2,7 @@ window.SUTRADHAR = {
  "city": "Kanpur",
  "note": "Tender listings from tenderkart.in, a third-party site, not the official portal. Historical, not live. A match means two notices name the same place; nothing here is checked on the ground.",
  "counts": {
+  "listed": 1380,
   "works": 900,
   "roads": 466,
   "lines": 434,
@@ -36,7 +37,13 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/0444266f-4d7d-48c5-8495-f3465a19175c",
     "published": "2026-10-12",
     "bid_close": "2026-10-21",
-    "status": "aoc"
+    "status": "aoc",
+    "houses": {
+     "117/L": [
+      220,
+      225
+     ]
+    }
    },
    "lines": [
     {
@@ -47,6 +54,12 @@ window.SUTRADHAR = {
      "published": "2026-10-28",
      "bid_close": "2026-11-03",
      "status": "financial_bid_opening",
+     "houses": {
+      "117/L": [
+       110,
+       352
+      ]
+     },
      "level": "overlapping house numbers",
      "order": "road first",
      "gap_days": 16,
@@ -62,6 +75,7 @@ window.SUTRADHAR = {
      "published": "2026-07-25",
      "bid_close": "2026-07-31",
      "status": "financial_bid_opening",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -79,
@@ -92,7 +106,13 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/0946e82e-dbbf-498f-95cc-171062a021c6",
     "published": "2026-10-17",
     "bid_close": "2026-10-21",
-    "status": "aoc"
+    "status": "aoc",
+    "houses": {
+     "84": [
+      83,
+      83
+     ]
+    }
    },
    "lines": [
     {
@@ -103,6 +123,12 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-06-29",
      "status": "",
+     "houses": {
+      "84": [
+       83,
+       83
+      ]
+     },
      "level": "same address",
      "order": "line first",
      "gap_days": -114,
@@ -118,6 +144,12 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-05-19",
      "status": "",
+     "houses": {
+      "84": [
+       83,
+       83
+      ]
+     },
      "level": "same address",
      "order": "line first",
      "gap_days": -155,
@@ -133,6 +165,12 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-05-19",
      "status": "",
+     "houses": {
+      "84": [
+       83,
+       83
+      ]
+     },
      "level": "same address",
      "order": "line first",
      "gap_days": -155,
@@ -164,7 +202,13 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/e45fd906-022d-4229-98d9-64ad30c2cfb8",
     "published": "",
     "bid_close": "",
-    "status": ""
+    "status": "",
+    "houses": {
+     "101": [
+      1,
+      348
+     ]
+    }
    },
    "lines": [
     {
@@ -175,6 +219,16 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-07-09",
      "status": "",
+     "houses": {
+      "104": [
+       121,
+       121
+      ],
+      "101": [
+       1,
+       17
+      ]
+     },
      "level": "same address",
      "order": "unknown",
      "gap_days": null,
@@ -190,6 +244,12 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-06-29",
      "status": "",
+     "houses": {
+      "101": [
+       1,
+       17
+      ]
+     },
      "level": "same address",
      "order": "unknown",
      "gap_days": null,
@@ -220,7 +280,17 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/58136501-6b6d-4e55-a94e-790dbd454ef2",
     "published": "",
     "bid_close": "2026-10-28",
-    "status": ""
+    "status": "",
+    "houses": {
+     "65": [
+      1,
+      245
+     ],
+     "64": [
+      11,
+      11
+     ]
+    }
    },
    "lines": [
     {
@@ -231,6 +301,12 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-07-13",
      "status": "",
+     "houses": {
+      "65": [
+       79,
+       79
+      ]
+     },
      "level": "overlapping house numbers",
      "order": "line first",
      "gap_days": -107,
@@ -261,7 +337,13 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/e21dd456-31e6-42cd-94c4-4ffb96668cca",
     "published": "",
     "bid_close": "2026-10-21",
-    "status": ""
+    "status": "",
+    "houses": {
+     "117/K": [
+      570,
+      570
+     ]
+    }
    },
    "lines": [
     {
@@ -272,6 +354,12 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-02-12",
      "status": "",
+     "houses": {
+      "117/K": [
+       322,
+       592
+      ]
+     },
      "level": "overlapping house numbers",
      "order": "line first",
      "gap_days": -251,
@@ -302,7 +390,13 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/1c30d19c-9525-4061-ab66-487b60a4bfa1",
     "published": "",
     "bid_close": "",
-    "status": ""
+    "status": "",
+    "houses": {
+     "93": [
+      67,
+      173
+     ]
+    }
    },
    "lines": [
     {
@@ -313,6 +407,12 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-08-19",
      "status": "",
+     "houses": {
+      "93": [
+       120,
+       120
+      ]
+     },
      "level": "overlapping house numbers",
      "order": "unknown",
      "gap_days": null,
@@ -328,6 +428,12 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-08-19",
      "status": "",
+     "houses": {
+      "93": [
+       69,
+       96
+      ]
+     },
      "level": "overlapping house numbers",
      "order": "unknown",
      "gap_days": null,
@@ -360,7 +466,8 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/3f10568b-b6ee-426e-acb2-46078936f1fc",
     "published": "",
     "bid_close": "2025-08-26",
-    "status": ""
+    "status": "",
+    "houses": {}
    },
    "lines": [
     {
@@ -371,6 +478,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-05-16",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "road first",
      "gap_days": 263,
@@ -402,7 +510,8 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/2807f999-7a4e-4af7-8d72-f213d5449ea1",
     "published": "",
     "bid_close": "2026-10-09",
-    "status": ""
+    "status": "",
+    "houses": {}
    },
    "lines": [
     {
@@ -413,6 +522,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-10-06",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -3,
@@ -428,6 +538,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-10-06",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -3,
@@ -458,7 +569,8 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/4985b6df-8d76-4469-ba20-dc7fd7febbe1",
     "published": "",
     "bid_close": "2026-07-30",
-    "status": ""
+    "status": "",
+    "houses": {}
    },
    "lines": [
     {
@@ -469,6 +581,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-07-22",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -8,
@@ -484,6 +597,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-07-22",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -8,
@@ -499,6 +613,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-07-22",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -8,
@@ -535,7 +650,13 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/469d825d-08f4-4e49-9f68-d0af1658467c",
     "published": "",
     "bid_close": "2026-10-06",
-    "status": ""
+    "status": "",
+    "houses": {
+     "117": [
+      98,
+      98
+     ]
+    }
    },
    "lines": [
     {
@@ -546,6 +667,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-07-31",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -67,
@@ -561,6 +683,12 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-07-31",
      "status": "",
+     "houses": {
+      "117": [
+       64,
+       64
+      ]
+     },
      "level": "same named place",
      "order": "line first",
      "gap_days": -67,
@@ -591,7 +719,8 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/9d02d5ef-9b92-4f71-ac27-682f849285cd",
     "published": "",
     "bid_close": "2026-10-30",
-    "status": ""
+    "status": "",
+    "houses": {}
    },
    "lines": [
     {
@@ -602,6 +731,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-07-31",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -91,
@@ -617,6 +747,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-07-31",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -91,
@@ -653,7 +784,8 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/7673b60a-d33f-4d56-8d96-75b2e82128ed",
     "published": "",
     "bid_close": "2026-10-09",
-    "status": ""
+    "status": "",
+    "houses": {}
    },
    "lines": [
     {
@@ -664,6 +796,12 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-06-29",
      "status": "",
+     "houses": {
+      "125/L": [
+       46,
+       58
+      ]
+     },
      "level": "same named place",
      "order": "line first",
      "gap_days": -102,
@@ -699,7 +837,8 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/57e8c24b-e8fa-4dcb-becb-b5b9de227c57",
     "published": "",
     "bid_close": "2026-10-09",
-    "status": ""
+    "status": "",
+    "houses": {}
    },
    "lines": [
     {
@@ -710,6 +849,12 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-06-29",
      "status": "",
+     "houses": {
+      "125/L": [
+       46,
+       58
+      ]
+     },
      "level": "same named place",
      "order": "line first",
      "gap_days": -102,
@@ -740,7 +885,8 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/d8f731bd-001e-4bbc-8c32-883763181862",
     "published": "",
     "bid_close": "2026-11-26",
-    "status": ""
+    "status": "",
+    "houses": {}
    },
    "lines": [
     {
@@ -751,6 +897,12 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-08-01",
      "status": "",
+     "houses": {
+      "106": [
+       358,
+       378
+      ]
+     },
      "level": "same named place",
      "order": "line first",
      "gap_days": -117,
@@ -766,6 +918,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-04-08",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -232,
@@ -797,7 +950,8 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/b2aef0b7-fe27-479f-9d6c-3d9d7b59b4cc",
     "published": "",
     "bid_close": "2026-11-26",
-    "status": ""
+    "status": "",
+    "houses": {}
    },
    "lines": [
     {
@@ -808,6 +962,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-07-31",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -118,
@@ -844,7 +999,8 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/4919a765-f2db-40f1-a262-35fe3c4489d8",
     "published": "",
     "bid_close": "2026-10-28",
-    "status": ""
+    "status": "",
+    "houses": {}
    },
    "lines": [
     {
@@ -855,6 +1011,16 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-07-01",
      "status": "",
+     "houses": {
+      "128": [
+       133,
+       244
+      ],
+      "127": [
+       324,
+       324
+      ]
+     },
      "level": "same named place",
      "order": "line first",
      "gap_days": -119,
@@ -885,7 +1051,13 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/8f7535ef-2b17-4b4e-82e4-1e5639fd9887",
     "published": "",
     "bid_close": "2026-11-26",
-    "status": ""
+    "status": "",
+    "houses": {
+     "109": [
+      211,
+      211
+     ]
+    }
    },
    "lines": [
     {
@@ -896,6 +1068,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-07-22",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -127,
@@ -911,6 +1084,12 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-03-17",
      "status": "",
+     "houses": {
+      "107": [
+       183,
+       183
+      ]
+     },
      "level": "same named place",
      "order": "line first",
      "gap_days": -254,
@@ -942,7 +1121,8 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/b8107d8d-1e63-4581-b226-f4d8e5ce3713",
     "published": "",
     "bid_close": "2026-10-21",
-    "status": ""
+    "status": "",
+    "houses": {}
    },
    "lines": [
     {
@@ -953,6 +1133,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-05-16",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -158,
@@ -989,7 +1170,8 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/3edeea07-7ebf-46bf-b337-5fc05de92acd",
     "published": "",
     "bid_close": "2026-10-21",
-    "status": ""
+    "status": "",
+    "houses": {}
    },
    "lines": [
     {
@@ -1000,6 +1182,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-05-16",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -158,
@@ -1015,6 +1198,12 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-05-14",
      "status": "",
+     "houses": {
+      "127": [
+       213,
+       213
+      ]
+     },
      "level": "same named place",
      "order": "line first",
      "gap_days": -160,
@@ -1046,7 +1235,8 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/42cd6fd3-59e2-4f96-8506-489fc5323296",
     "published": "",
     "bid_close": "2026-10-30",
-    "status": ""
+    "status": "",
+    "houses": {}
    },
    "lines": [
     {
@@ -1057,6 +1247,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-05-19",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -164,
@@ -1072,6 +1263,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-05-19",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -164,
@@ -1102,7 +1294,8 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/952cf9f5-dc3c-40d7-93bc-1d57624b7367",
     "published": "",
     "bid_close": "2026-10-31",
-    "status": ""
+    "status": "",
+    "houses": {}
    },
    "lines": [
     {
@@ -1113,6 +1306,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-05-16",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -168,
@@ -1128,6 +1322,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-05-16",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -168,
@@ -1143,6 +1338,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "unknown",
      "gap_days": null,
@@ -1174,7 +1370,8 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/7a21d305-8431-4b0b-9128-871ee172545e",
     "published": "",
     "bid_close": "2026-11-26",
-    "status": ""
+    "status": "",
+    "houses": {}
    },
    "lines": [
     {
@@ -1185,6 +1382,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-05-16",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -194,
@@ -1215,7 +1413,8 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/49028fc4-b983-4a79-b310-f2b39974482f",
     "published": "",
     "bid_close": "2026-11-26",
-    "status": ""
+    "status": "",
+    "houses": {}
    },
    "lines": [
     {
@@ -1226,6 +1425,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-05-16",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -194,
@@ -1241,6 +1441,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-05-16",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "line first",
      "gap_days": -194,
@@ -1256,6 +1457,7 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "",
      "status": "",
+     "houses": {},
      "level": "same named place",
      "order": "unknown",
      "gap_days": null,
@@ -1286,7 +1488,8 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/924fd241-7281-4f0a-af50-063a4c40f8bc",
     "published": "",
     "bid_close": "2026-10-30",
-    "status": ""
+    "status": "",
+    "houses": {}
    },
    "lines": [
     {
@@ -1297,6 +1500,12 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-04-08",
      "status": "",
+     "houses": {
+      "111A": [
+       79,
+       80
+      ]
+     },
      "level": "same named place",
      "order": "line first",
      "gap_days": -205,
@@ -1312,6 +1521,12 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-04-08",
      "status": "",
+     "houses": {
+      "111A": [
+       65,
+       80
+      ]
+     },
      "level": "same named place",
      "order": "line first",
      "gap_days": -205,
@@ -1343,7 +1558,8 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/c2f55ce8-dc79-423d-8af4-32434c7ec6dc",
     "published": "",
     "bid_close": "",
-    "status": ""
+    "status": "",
+    "houses": {}
    },
    "lines": [
     {
@@ -1354,6 +1570,12 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "",
      "status": "",
+     "houses": {
+      "55": [
+       71,
+       78
+      ]
+     },
      "level": "same named place",
      "order": "unknown",
      "gap_days": null,
@@ -1389,7 +1611,8 @@ window.SUTRADHAR = {
     "url": "https://tenderkart.in/tender/ab0bc295-62ec-4ec7-b70b-f694c2246215",
     "published": "",
     "bid_close": "",
-    "status": ""
+    "status": "",
+    "houses": {}
    },
    "lines": [
     {
@@ -1400,6 +1623,12 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "2026-10-06",
      "status": "",
+     "houses": {
+      "124": [
+       46,
+       51
+      ]
+     },
      "level": "same named place",
      "order": "unknown",
      "gap_days": null,
@@ -1415,6 +1644,12 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "",
      "status": "",
+     "houses": {
+      "124": [
+       150,
+       150
+      ]
+     },
      "level": "same named place",
      "order": "unknown",
      "gap_days": null,
@@ -1430,6 +1665,12 @@ window.SUTRADHAR = {
      "published": "",
      "bid_close": "",
      "status": "",
+     "houses": {
+      "124": [
+       42,
+       50
+      ]
+     },
      "level": "same named place",
      "order": "unknown",
      "gap_days": null,
@@ -1438,6 +1679,880 @@ window.SUTRADHAR = {
      ]
     }
    ]
+  }
+ ],
+ "wards": [
+  {
+   "ward": 30,
+   "locality": "Naveen Nagar",
+   "roads": 6,
+   "lines": 22,
+   "conflicts": 3,
+   "strong": 2
+  },
+  {
+   "ward": 46,
+   "locality": "Azad Nagar",
+   "roads": 17,
+   "lines": 3,
+   "conflicts": 3,
+   "strong": 1
+  },
+  {
+   "ward": 6,
+   "locality": "Sakera State",
+   "roads": 7,
+   "lines": 9,
+   "conflicts": 1,
+   "strong": 1
+  },
+  {
+   "ward": 110,
+   "locality": "Colonel Ganj",
+   "roads": 3,
+   "lines": 3,
+   "conflicts": 1,
+   "strong": 1
+  },
+  {
+   "ward": 76,
+   "locality": "",
+   "roads": 1,
+   "lines": 1,
+   "conflicts": 1,
+   "strong": 1
+  },
+  {
+   "ward": 103,
+   "locality": "",
+   "roads": 1,
+   "lines": 3,
+   "conflicts": 1,
+   "strong": 1
+  },
+  {
+   "ward": 48,
+   "locality": "Govind Nagar",
+   "roads": 2,
+   "lines": 3,
+   "conflicts": 2,
+   "strong": 0
+  },
+  {
+   "ward": 74,
+   "locality": "Shyam Nagar",
+   "roads": 2,
+   "lines": 3,
+   "conflicts": 2,
+   "strong": 0
+  },
+  {
+   "ward": 50,
+   "locality": "Shatabdi Nagar",
+   "roads": 13,
+   "lines": 13,
+   "conflicts": 1,
+   "strong": 0
+  },
+  {
+   "ward": 20,
+   "locality": "Gadariyan Purwa",
+   "roads": 6,
+   "lines": 8,
+   "conflicts": 1,
+   "strong": 0
+  },
+  {
+   "ward": 14,
+   "locality": "Kidwai Nagar",
+   "roads": 5,
+   "lines": 6,
+   "conflicts": 1,
+   "strong": 0
+  },
+  {
+   "ward": 9,
+   "locality": "Tope Nagar",
+   "roads": 4,
+   "lines": 4,
+   "conflicts": 1,
+   "strong": 0
+  },
+  {
+   "ward": 17,
+   "locality": "Indira Nagar",
+   "roads": 13,
+   "lines": 4,
+   "conflicts": 1,
+   "strong": 0
+  },
+  {
+   "ward": 18,
+   "locality": "Keshav Nagar",
+   "roads": 3,
+   "lines": 5,
+   "conflicts": 1,
+   "strong": 0
+  },
+  {
+   "ward": 43,
+   "locality": "Vikas Nagar",
+   "roads": 3,
+   "lines": 3,
+   "conflicts": 1,
+   "strong": 0
+  },
+  {
+   "ward": 49,
+   "locality": "Gandhi Nagar",
+   "roads": 3,
+   "lines": 6,
+   "conflicts": 1,
+   "strong": 0
+  },
+  {
+   "ward": 37,
+   "locality": "Ashok Nagar",
+   "roads": 2,
+   "lines": 6,
+   "conflicts": 1,
+   "strong": 0
+  },
+  {
+   "ward": 93,
+   "locality": "Govind Nagar",
+   "roads": 2,
+   "lines": 4,
+   "conflicts": 1,
+   "strong": 0
+  },
+  {
+   "ward": 5,
+   "locality": "Jawahar Nagar",
+   "roads": 1,
+   "lines": 9,
+   "conflicts": 1,
+   "strong": 0
+  },
+  {
+   "ward": 104,
+   "locality": "Maniram Bagiya",
+   "roads": 1,
+   "lines": 3,
+   "conflicts": 1,
+   "strong": 0
+  },
+  {
+   "ward": 54,
+   "locality": "",
+   "roads": 10,
+   "lines": 10,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 45,
+   "locality": "",
+   "roads": 9,
+   "lines": 10,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 23,
+   "locality": "",
+   "roads": 8,
+   "lines": 8,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 7,
+   "locality": "",
+   "roads": 7,
+   "lines": 9,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 10,
+   "locality": "",
+   "roads": 5,
+   "lines": 7,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 40,
+   "locality": "",
+   "roads": 8,
+   "lines": 5,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 64,
+   "locality": "",
+   "roads": 6,
+   "lines": 5,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 3,
+   "locality": "",
+   "roads": 4,
+   "lines": 7,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 26,
+   "locality": "",
+   "roads": 4,
+   "lines": 4,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 1,
+   "locality": "",
+   "roads": 3,
+   "lines": 7,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 34,
+   "locality": "",
+   "roads": 5,
+   "lines": 3,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 85,
+   "locality": "",
+   "roads": 3,
+   "lines": 7,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 91,
+   "locality": "",
+   "roads": 3,
+   "lines": 6,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 96,
+   "locality": "",
+   "roads": 3,
+   "lines": 3,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 100,
+   "locality": "",
+   "roads": 8,
+   "lines": 3,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 102,
+   "locality": "",
+   "roads": 3,
+   "lines": 7,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 2,
+   "locality": "",
+   "roads": 9,
+   "lines": 2,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 13,
+   "locality": "",
+   "roads": 2,
+   "lines": 4,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 16,
+   "locality": "",
+   "roads": 2,
+   "lines": 19,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 33,
+   "locality": "",
+   "roads": 2,
+   "lines": 6,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 39,
+   "locality": "",
+   "roads": 3,
+   "lines": 2,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 42,
+   "locality": "",
+   "roads": 2,
+   "lines": 5,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 52,
+   "locality": "",
+   "roads": 5,
+   "lines": 2,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 69,
+   "locality": "",
+   "roads": 2,
+   "lines": 2,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 73,
+   "locality": "",
+   "roads": 2,
+   "lines": 6,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 86,
+   "locality": "",
+   "roads": 2,
+   "lines": 4,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 89,
+   "locality": "",
+   "roads": 2,
+   "lines": 2,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 105,
+   "locality": "",
+   "roads": 2,
+   "lines": 2,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 11,
+   "locality": "",
+   "roads": 1,
+   "lines": 1,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 12,
+   "locality": "",
+   "roads": 10,
+   "lines": 1,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 25,
+   "locality": "",
+   "roads": 1,
+   "lines": 7,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 35,
+   "locality": "",
+   "roads": 1,
+   "lines": 6,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 36,
+   "locality": "",
+   "roads": 1,
+   "lines": 3,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 51,
+   "locality": "",
+   "roads": 1,
+   "lines": 4,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 55,
+   "locality": "",
+   "roads": 6,
+   "lines": 1,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 58,
+   "locality": "",
+   "roads": 5,
+   "lines": 1,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 59,
+   "locality": "",
+   "roads": 1,
+   "lines": 4,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 60,
+   "locality": "",
+   "roads": 1,
+   "lines": 6,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 63,
+   "locality": "",
+   "roads": 10,
+   "lines": 1,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 67,
+   "locality": "",
+   "roads": 3,
+   "lines": 1,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 72,
+   "locality": "",
+   "roads": 1,
+   "lines": 7,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 75,
+   "locality": "",
+   "roads": 1,
+   "lines": 2,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 78,
+   "locality": "",
+   "roads": 1,
+   "lines": 2,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 80,
+   "locality": "",
+   "roads": 1,
+   "lines": 1,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 81,
+   "locality": "",
+   "roads": 1,
+   "lines": 12,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 82,
+   "locality": "",
+   "roads": 11,
+   "lines": 1,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 84,
+   "locality": "",
+   "roads": 8,
+   "lines": 1,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 92,
+   "locality": "",
+   "roads": 1,
+   "lines": 2,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 98,
+   "locality": "",
+   "roads": 1,
+   "lines": 1,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 4,
+   "locality": "",
+   "roads": 0,
+   "lines": 9,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 8,
+   "locality": "",
+   "roads": 2,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 15,
+   "locality": "",
+   "roads": 2,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 19,
+   "locality": "",
+   "roads": 3,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 21,
+   "locality": "",
+   "roads": 4,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 22,
+   "locality": "",
+   "roads": 14,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 24,
+   "locality": "",
+   "roads": 4,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 27,
+   "locality": "",
+   "roads": 2,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 28,
+   "locality": "",
+   "roads": 9,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 29,
+   "locality": "",
+   "roads": 5,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 31,
+   "locality": "",
+   "roads": 9,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 32,
+   "locality": "",
+   "roads": 1,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 38,
+   "locality": "",
+   "roads": 0,
+   "lines": 6,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 41,
+   "locality": "",
+   "roads": 17,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 44,
+   "locality": "",
+   "roads": 4,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 47,
+   "locality": "",
+   "roads": 6,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 53,
+   "locality": "",
+   "roads": 10,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 56,
+   "locality": "",
+   "roads": 0,
+   "lines": 1,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 57,
+   "locality": "",
+   "roads": 3,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 61,
+   "locality": "",
+   "roads": 10,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 62,
+   "locality": "",
+   "roads": 9,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 65,
+   "locality": "",
+   "roads": 5,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 66,
+   "locality": "",
+   "roads": 1,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 68,
+   "locality": "",
+   "roads": 10,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 70,
+   "locality": "",
+   "roads": 5,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 71,
+   "locality": "",
+   "roads": 0,
+   "lines": 1,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 77,
+   "locality": "",
+   "roads": 3,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 79,
+   "locality": "",
+   "roads": 1,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 83,
+   "locality": "",
+   "roads": 2,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 87,
+   "locality": "",
+   "roads": 12,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 88,
+   "locality": "",
+   "roads": 1,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 90,
+   "locality": "",
+   "roads": 1,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 94,
+   "locality": "",
+   "roads": 0,
+   "lines": 1,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 95,
+   "locality": "",
+   "roads": 5,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 97,
+   "locality": "",
+   "roads": 0,
+   "lines": 2,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 99,
+   "locality": "",
+   "roads": 2,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 101,
+   "locality": "",
+   "roads": 1,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 106,
+   "locality": "",
+   "roads": 2,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 107,
+   "locality": "",
+   "roads": 0,
+   "lines": 2,
+   "conflicts": 0,
+   "strong": 0
+  },
+  {
+   "ward": 109,
+   "locality": "",
+   "roads": 2,
+   "lines": 0,
+   "conflicts": 0,
+   "strong": 0
   }
  ]
 };

@@ -34,7 +34,7 @@ class Data(unittest.TestCase):
         return build.data(works(), Places())
 
     def test_counts_what_was_read_and_found(self):
-        self.assertEqual(self.data()["counts"], {"works": 2, "roads": 1, "lines": 1,
+        self.assertEqual(self.data()["counts"], {"listed": 2, "works": 2, "roads": 1, "lines": 1,
                                                  "conflicts": 1, "placed": 0})
 
     def test_a_conflict_carries_both_notices(self):
@@ -43,6 +43,22 @@ class Data(unittest.TestCase):
                          ("high", 30, "Naveen Nagar"))
         self.assertEqual((found["road"]["bid_close"], found["lines"][0]["bid_close"]),
                          ("2026-10-21", "2026-11-03"))
+
+    def test_each_notice_carries_its_house_number_ranges(self):
+        found = self.data()["conflicts"][0]
+        self.assertEqual(found["road"]["houses"], {"117/L": [220, 225]})
+        self.assertEqual(found["lines"][0]["houses"], {"117/L": [110, 352]})
+
+    def test_wards_are_summed_up_for_planning(self):
+        self.assertEqual(self.data()["wards"], [{"ward": 30, "locality": "Naveen Nagar", "roads": 1,
+                                                 "lines": 1, "conflicts": 1, "strong": 1}])
+
+    def test_listed_rows_are_counted_from_the_files(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for name in build.LISTINGS:
+                Path(folder, name).write_text("tender_id,title_as_listed\na,one\nb,two\n",
+                                              encoding="utf-8")
+            self.assertEqual(build.count_listed(folder), 4)
 
     def test_only_web_links_are_passed_to_the_page(self):
         found = self.data()["conflicts"][0]

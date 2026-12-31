@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def run_build(fetch=None):
     places = geocode.Geocoder(ROOT / "data" / "geocache.json", fetch=fetch)
-    payload = build.data(build.read_works(ROOT / "data"), places)
+    folder = ROOT / "data"
+    payload = build.data(build.read_works(folder), places, listed=build.count_listed(folder))
     build.write_js(payload, ROOT / "dashboard" / "data.js")
     (ROOT / "reports").mkdir(exist_ok=True)
     build.write_report(payload, ROOT / "reports" / "conflicts.md")
